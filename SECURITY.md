@@ -65,5 +65,5 @@ Requer MinGW-w64 (GCC) no PATH. Para o build reproduzível, anote a versão do c
 
 ## Reportar uma vulnerabilidade
 
-Abra um aviso privado de segurança no repositório (GitHub: *Security → Report a vulnerability*) ou escreva
-para **[DEFINIR: e-mail de contato]**. Não publique detalhes antes de uma correção estar disponível.
+Abra um aviso privado de segurança no repositório (GitHub: *Security → Report a vulnerability*).
+Não publique detalhes antes de uma correção estar disponível.
