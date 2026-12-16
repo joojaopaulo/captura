@@ -40,6 +40,10 @@ Depois de fechar a captura a memória é devolvida ao sistema.
 
 Ao atualizar, o instalador pede ao Captura em execução que feche sozinho (assim o ícone sai da bandeja) e só força o encerramento se ele não fechar em 3 s.
 
+## Licença
+
+[MIT](LICENSE).
+
 ## Compilar
 
 Veja a seção "Compilar" em [SECURITY.md](SECURITY.md). Arquivo único: `captura.c`.
