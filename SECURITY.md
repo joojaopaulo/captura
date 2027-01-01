@@ -7,7 +7,14 @@ Captura é uma ferramenta de captura de tela para Windows 10/11, em C puro, sem 
 - **Não usa a rede.** Não há soquete, HTTP, telemetria, atualização automática nem log em disco.
 - A imagem da tela fica **só na memória** enquanto a captura está aberta e é devolvida ao sistema ao fechar.
   Só vai para o disco quando você salva (Ctrl+S, Ctrl+Shift+S, Shift+PrtScr) e só vai para a área de
-  transferência quando você copia (Enter, Ctrl+C).
+  transferência quando você copia (Enter, Ctrl+C). A página inteira abre no editor e segue a mesma regra.
+- **Página inteira (Ctrl+PrtScr):** usa a UI Automation do Windows só para achar a área que rola na janela escolhida,
+  ler a posição e pedir "vá para a linha X"; não lê texto, campos nem endereço da página. A imagem vem de `PrintWindow`,
+  que fotografa apenas essa janela. O navegador liga o suporte a acessibilidade quando é consultado e pode mantê-lo
+  ligado depois.
+- **Entrada simulada:** só o método de reserva (tecla I com área selecionada) usa (`SendInput`): move o mouse e gira a
+  roda, nunca clica nem digita. Antes de cada giro confere se a janela sob o ponto ainda é a escolhida.
+  O Esc fica reservado só enquanto rola.
 - **Atenção:** o histórico da área de transferência do Windows (Win+V) e a sincronização com a nuvem, se você os
   ativou, guardam o que foi copiado. Isso é do Windows, não do Captura.
 - Se qualquer programa travar, o Windows pode gerar um relatório de erro (WER) com a memória daquele processo.
@@ -37,7 +44,8 @@ também pode ler tudo que o usuário vê. Proteja a conta do usuário, não o Ca
 | Vetores de memória das anotações com teto (formas, pontos, texto) e falha tratada | Código |
 | Texto digitado nas anotações é zerado antes de liberar | Código |
 | Segunda instância só fala com a primeira se a janela pertencer ao mesmo executável; Shift+PrtScr limitado a 1 por segundo | Código |
-| Modos de teste (`/test`, `/snaptest`, `/canary`, `/traytest`) só existem no build de testes, não no executável distribuído | `build.ps1` x `build.ps1 -Tests` |
+| Página inteira: altura e memória com teto, liberada ao fechar o editor; outras capturas bloqueadas enquanto rola; navegador travado não trava o Captura (tempo limite de 3 s por pedido) | Teto e emenda conferidos em simulação (`/pagesim`); navegador fechado no meio: o programa continua. Tempo limite: código |
+| Modos de teste (`/test`, `/uitest`, `/snaptest`, `/pagesim`, `/seeksim`, `/pageedit`, `/pagereal`, `/canary` e outros) só existem no build de testes, não no executável distribuído | `build.ps1` x `build.ps1 -Tests` |
 | Instalador confere o SHA256 do `Captura.exe` contra o `SHA256SUMS`; só encerra o processo instalado (por caminho), primeiro com WM_CLOSE e à força só se não fechar em 3 s | Script |
 
 **Não existe CFG** (Control Flow Guard): o GCC/binutils usados não oferecem essa opção. Para ter CFG seria
@@ -58,7 +66,7 @@ O executável não é assinado (Authenticode); o SmartScreen pode avisar na prim
 
 ```powershell
 .\build.ps1          # Captura.exe de produção + SHA256SUMS
-.\build.ps1 -Tests   # Captura-test.exe (com /test, /snaptest, /canary, /traytest; não distribuir)
+.\build.ps1 -Tests   # Captura-test.exe (modos de teste; usa outra chave de registro; não distribuir)
 ```
 
 Requer MinGW-w64 (GCC) no PATH. Para o build reproduzível, anote a versão do compilador usada na publicação.
