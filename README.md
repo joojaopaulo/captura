@@ -3,6 +3,17 @@
 Ferramenta de captura de tela para Windows 10/11, pensada para gastar o mínimo de memória e CPU.
 Substitui programas como o Lightshot. Sem rede, sem conta, sem telemetria. Veja [SECURITY.md](SECURITY.md).
 
+## Baixar
+
+**[Baixar o Captura.exe](https://github.com/joojaopaulo/captura/releases/latest)** (Windows 10/11, um arquivo só, sem instalador obrigatório).
+Como o programa não é assinado, o Windows pode mostrar um aviso na primeira vez.
+
+## Como é
+
+![Seleção de uma área com as ferramentas de desenho](docs/ferramentas.png)
+
+![Página inteira aberta no editor](docs/pagina-inteira.png)
+
 ## Uso
 
 | Ação | Como |
